@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Gang Fight</title>
+<meta name="claude:search" content="Gang Fight, a one-on-one arcade fighting game with six cartoon fighters. Pick a fighter, chain punches and kicks into combos, fill the energy bar and unleash a special move against the computer. Touch controls on phones and keyboard controls on computers. Bright comic style with sunset, neon and beach arenas.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:dark;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--ink:#120a1e;--y:#ffd52e;--h:min(1vh,1.9vw)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c0618;color:#fff;font:700 16px/1.35 'Chakra Petch','Trebuchet MS',sans-serif;touch-action:none;overscroll-behavior:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#0c0618;z-index:9;font:calc(var(--h)*7) Bangers,Impact,sans-serif;text-align:center;padding:20px}
+.scr{position:fixed;inset:0;padding:calc(var(--h)*3) calc(var(--sr) + 22px) calc(var(--h)*3) calc(var(--sl) + 22px);display:flex;flex-direction:column;z-index:3}
+h1,h2{font-family:Bangers,Impact,sans-serif;font-weight:400;margin:0;line-height:.95;letter-spacing:.02em}
+h2{font-size:calc(var(--h)*9);text-shadow:0 .06em 0 var(--ink),0 0 14px #0008}
+button{font:400 calc(var(--h)*5.6)/1 Bangers,Impact,sans-serif;letter-spacing:.03em;color:var(--ink);background:linear-gradient(#fff1a0,var(--y) 45%,#ff9a1e);border:3px solid var(--ink);border-radius:10px;padding:.42em 1.1em .36em;min-height:44px;box-shadow:0 5px 0 var(--ink),inset 0 2px 0 #fff9;cursor:pointer;transform:skewX(-8deg);transition:transform .08s,box-shadow .08s,filter .12s}
+button:hover{filter:brightness(1.1)}button:active{transform:skewX(-8deg) translateY(4px);box-shadow:0 1px 0 var(--ink)}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.alt{background:linear-gradient(#5b4a9a,#33246a);color:#fff}button:disabled{opacity:.45}
+.row{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
+#title{justify-content:space-between;align-items:center;background:linear-gradient(#0c061899,#0c061822 40%,#0c0618cc)}
+#title h1{font-size:calc(var(--h)*31);color:#fff;transform:rotate(-4deg);margin-top:calc(var(--h)*7);text-align:center;background:linear-gradient(#fff 18%,#ffd52e 48%,#ff5a1e 84%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .035em 0 #7a0f2e) drop-shadow(0 .03em 0 var(--ink)) drop-shadow(0 0 22px #000a);padding:0 .1em;animation:th 2.4s ease-in-out infinite}
+@keyframes th{50%{transform:rotate(-3deg) scale(1.025)}}
+#title .row{padding-bottom:calc(var(--h)*4)}
+#sel{justify-content:space-between;pointer-events:none}#sel>*{pointer-events:auto}#sel h2{text-align:center}
+#cards{display:flex;gap:calc(var(--h)*2);justify-content:center}
+.card{padding:0;width:calc(var(--h)*20);height:calc(var(--h)*21);background:linear-gradient(var(--d),var(--c));overflow:hidden;position:relative;border-width:4px;flex:none}
+.card canvas{width:100%;display:block;transform:skewX(8deg)}.card b{position:absolute;left:0;right:0;bottom:0;background:#120a1ecc;color:#fff;font:400 calc(var(--h)*3.7)/1.45 Bangers,Impact,sans-serif;overflow:hidden;white-space:nowrap}
+.card.me{border-color:#fff;box-shadow:0 0 0 4px #2fa8ff,0 8px 24px #000a;transform:skewX(-8deg) translateY(-8px)}.card.op{border-color:#fff;box-shadow:0 0 0 4px #ff3b3b,0 8px 24px #000a;transform:skewX(-8deg) translateY(-8px)}
+#sel .bot{display:grid;gap:calc(var(--h)*2.2)}#sel .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}#spd{text-align:center;font-size:max(15px,calc(var(--h)*3.2));text-shadow:0 2px 6px #000}
+#set,#how,#nam,#pau,#res{background:#0f0820e0;align-items:center;justify-content:center;gap:calc(var(--h)*3.5);overflow-y:auto;touch-action:pan-y}
+#stages{display:flex;gap:18px;justify-content:center}.st{padding:0;width:calc(var(--h)*42);overflow:hidden;background:#222}.st canvas{width:104%;margin:0 -2%;display:block;transform:skewX(8deg) scale(1.12)}.st b{display:block;position:relative;background:var(--ink);color:#fff;font:400 calc(var(--h)*4.6)/1.5 Bangers,Impact,sans-serif}.st.on{border-color:#fff;box-shadow:0 0 0 4px var(--y)}
+#diff button{background:linear-gradient(#5b4a9a,#33246a);color:#fff}#diff button.on{background:linear-gradient(#fff1a0,var(--y) 45%,#ff9a1e);color:var(--ink)}
+#how .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 40px;max-width:860px;width:100%;font-size:max(14px,calc(var(--h)*3.1))}#how .g div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid #ffffff26;padding:5px 0}#how .g span{color:var(--y);text-align:right}
+#nlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;width:100%}#nlist label{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;background:#ffffff14;border-left:5px solid var(--c);border-radius:8px;padding:6px 10px}#nlist canvas{width:56px;height:56px;grid-row:1/3}#nlist span{font-size:13px;opacity:.75}
+input{font:700 16px 'Chakra Petch',sans-serif;background:#0c0618;color:#fff;border:2px solid #ffffff55;border-radius:6px;padding:7px 9px;width:100%;user-select:text;-webkit-user-select:text;text-transform:uppercase}input:focus{outline:none;border-color:var(--y)}
+#res{background:#0f082088}#rt{font-size:calc(var(--h)*24)}#rt.w{color:var(--y)}#rt.l{color:#ff5a5a}#rs{font-size:max(16px,calc(var(--h)*4));margin:0;text-align:center}
+p{margin:0}
+#pbtn{position:fixed;z-index:4;top:calc(var(--h)*14.5);left:50%;transform:translateX(-50%);min-height:40px;width:52px;height:40px;padding:0;background:#120a1eaa;color:#fff;border:2px solid #ffffff66;box-shadow:none;font:700 15px/1 'Chakra Petch',sans-serif}
+#touch{position:fixed;inset:0;z-index:2;touch-action:none}
+#stick{position:absolute;left:calc(var(--sl) + 17vh + 26px);top:75vh;width:32vh;height:32vh;max-width:150px;max-height:150px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#ffffff12,#ffffff2e);border:3px solid #ffffff66;opacity:.6}#stick.on{opacity:.95}
+#knob{position:absolute;inset:27%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b9c4e6);box-shadow:0 4px 14px #0008}
+.tb{position:absolute;border-radius:50%;display:grid;place-items:center;font:400 3.9vh/1 Bangers,Impact,sans-serif;letter-spacing:.04em;color:#fff;border:3px solid #ffffffb0;background:radial-gradient(circle at 35% 28%,var(--a),var(--b));opacity:.82;width:19vh;height:19vh;box-shadow:0 4px 12px #0007;text-shadow:0 2px 3px #000a;right:calc(var(--sr) + var(--x));bottom:var(--o)}
+.tb.dn{transform:scale(.88);opacity:1;filter:brightness(1.35)}
+#bs{filter:grayscale(.85) brightness(.75)}#bs.full{filter:none;opacity:1;animation:pu .7s infinite}@keyframes pu{50%{box-shadow:0 0 0 1.4vh #ffd52e55,0 0 5vh #ffd52e}}
+#rot{display:none}
+@media (orientation:portrait){#rot{display:grid;place-items:center;position:fixed;inset:0;z-index:20;background:#0c0618;font:400 34px/1.2 Bangers,Impact,sans-serif;text-align:center;padding:30px}}
+@media (max-height:430px){#nlist{gap:7px}#nlist canvas{width:42px;height:42px}#nlist label{grid-template-columns:42px minmax(0,1fr);padding:4px 8px}}
+@media (prefers-reduced-motion:reduce){#title h1,#bs.full{animation:none}}
+</style></head><body>
+<canvas id="cv"></canvas><div id="load">Loading Gang Fight</div><div id="rot">Turn your phone sideways to fight</div>
+<div id="touch" hidden><div id="stick"><div id="knob"></div></div>
+<div class="tb" data-k="p" style="--a:#6fc4ff;--b:#1557d6;--x:27vh;--o:6vh">Punch</div><div class="tb" data-k="k" style="--a:#ff9a6a;--b:#d6231e;--x:5vh;--o:11vh">Kick</div><div class="tb" data-k="b" style="--a:#8ff0c0;--b:#0f8a6a;--x:49vh;--o:4vh;width:16vh;height:16vh">Block</div><div class="tb" data-k="u" style="--a:#d0a6ff;--b:#6a2ad0;--x:4vh;--o:34vh;width:17vh;height:17vh">Jump</div><div class="tb" id="bs" data-k="s" style="--a:#fff0a0;--b:#ff8a1e;--x:26vh;--o:29vh;width:20vh;height:20vh">Special</div></div>
+<button id="pbtn" hidden aria-label="Pause">II</button>
+<section class="scr" id="title" hidden><h1>Gang Fight</h1><div class="row"><button id="arcb">Arcade</button><button id="qb">Quick fight</button><button class="alt" id="nb">Names</button><button class="alt" id="hb">Moves</button></div></section>
+<section class="scr" id="sel" hidden><h2 id="seltitle">Choose your fighter</h2><div class="bot"><p id="spd"></p><div id="cards"></div><div class="bar"><button class="alt" id="bk1">Back</button><button id="okb">Next</button></div></div></section>
+<section class="scr" id="set" hidden><h2 id="settitle">How tough?</h2><div id="stwrap"><div id="stages"></div></div><div class="row" id="diff"><button data-l="0">Easy</button><button data-l="1">Medium</button><button data-l="2">Hard</button></div><div class="row"><button class="alt" id="bk2">Back</button><button id="gob">Fight!</button></div></section>
+<section class="scr" id="how" hidden><h2>Moves</h2><div class="g"><div>Move<span>Stick, or A and D</span></div><div>Jump<span>Jump, or W</span></div><div>Crouch<span>Stick down, or S</span></div><div>Dash<span>Flick twice, or tap twice</span></div><div>Punch<span>Punch, or J</span></div><div>Kick<span>Kick, or K</span></div><div>Block<span>Hold Block, or L</span></div><div>Special, when the bar is full<span>Special, or I</span></div><div>Three-hit combo<span>Punch, Punch, Punch</span></div><div>Spin kick combo<span>Punch, Punch, Kick</span></div><div>Sweep the legs<span>Crouch + Kick</span></div><div>Flying kick<span>Jump, then Kick</span></div></div><button class="alt" id="bk3">Back</button></section>
+<section class="scr" id="nam" hidden><h2>Name your fighters</h2><div id="nlist"></div><p style="font-size:14px;opacity:.75">Names stay on this device only.</p><button id="bk4">Done</button></section>
+<section class="scr" id="pau" hidden><h2>Paused</h2><div class="row"><button id="res1">Resume</button><button class="alt" id="ph">Moves</button><button class="alt" id="pq">Quit</button></div><div class="row"><button class="alt" id="sb">Music: on</button><button class="alt" id="eb">Sounds: on</button></div></section>
+<section class="scr" id="res" hidden><h2 id="rt">You win!</h2><p id="rs"></p><div class="row"><button id="rn">Rematch</button><button class="alt" id="rq">Main menu</button></div></section>
+<script src="art.js"></script><script src="rig.js"></script><script src="fx.js"></script><script src="stages.js"></script><script src="audio.js"></script><script src="game.js"></script><script src="ui.js"></script>
+</body></html>
